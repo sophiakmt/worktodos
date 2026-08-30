@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work To-Dos &middot; Mineralienhotel</title>
+<style>
+/* ================= BILDSCHIRM ================= */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #f4f3f1; color: #16150f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px; line-height: 1.45; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px 70px; }
+
+.topbar { position: sticky; top: 0; z-index: 10; background: #f4f3f1;
+  padding: 18px 0 12px; border-bottom: 1px solid #e0ddd8; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 24px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; }
+.who { font-size: 13px; color: #6d6a63; }
+
+.bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.bar button { font: inherit; font-size: 13px; border: 1px solid #cfcbc4; background: #fff; color: #16150f;
+  padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+.bar button:hover { background: #16150f; border-color: #16150f; color: #fff; }
+.progress { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6d6a63; }
+.track { width: 130px; height: 6px; background: #e0ddd8; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: #16150f; border-radius: 999px; transition: width .2s ease; }
+
+.cols { column-count: 2; column-gap: 22px; margin-top: 22px; }
+@media (max-width: 860px) { .cols { column-count: 1; } }
+
+section { break-inside: avoid; -webkit-column-break-inside: avoid; display: inline-block; width: 100%;
+  background: #fff; border: 1px solid #e3e0da; border-radius: 12px; margin: 0 0 20px; overflow: hidden; }
+h2 { margin: 0; background: #16150f; color: #fff; font-size: 12.5px; letter-spacing: 1.1px;
+  text-transform: uppercase; padding: 10px 16px; display: flex; justify-content: space-between; gap: 10px; }
+h2 .when { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 12px; opacity: .75; }
+ul { list-style: none; margin: 0; padding: 8px; }
+
+li { position: relative; padding: 9px 12px 9px 40px; border-radius: 8px; cursor: pointer; }
+li + li { margin-top: 1px; }
+li:hover { background: #f7f6f3; }
+li::before { content: ""; position: absolute; left: 12px; top: 11px; width: 17px; height: 17px;
+  border: 1.5px solid #b3aea6; border-radius: 5px; background: #fff; }
+li.gap { margin-top: 10px; }
+li.gap::after { content: ""; position: absolute; left: 12px; right: 12px; top: -6px; height: 1px; background: #eceae6; }
+.t { font-weight: 600; font-size: 15px; }
+.d { display: block; color: #6d6a63; font-size: 13.5px; padding-top: 2px; }
+.uhr { float: right; color: #8a857c; font-size: 13px; font-weight: 600; padding-left: 12px; }
+.hint { font-size: 13px; color: #8a857c; padding: 2px 12px 8px 40px; }
+
+li.done::before { background: #16150f; border-color: #16150f; }
+li.done .check { position: absolute; left: 17px; top: 15px; width: 7px; height: 4px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+li.done .t { text-decoration: line-through; color: #a6a19a; }
+li.done .d, li.done .uhr { color: #bdb8b0; }
+
+.note { margin: 0 0 20px; background: #fff; border: 1px solid #e3e0da; border-radius: 12px; padding: 14px 16px;
+  break-inside: avoid; display: inline-block; width: 100%; }
+.note b.h { display: block; font-size: 12.5px; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 6px; }
+.note p { margin: 0; font-size: 13.5px; color: #45423c; }
+
+/* ================= DRUCK: A4 ================= */
+@media print {
+  @page { size: A4; margin: 10mm 10mm 8mm 10mm; }
+  body { background: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9pt; line-height: 1.28; color: #111; }
+  .wrap { max-width: none; padding: 0; }
+  .topbar { position: static; background: none; border-bottom: 1.6pt solid #111; padding: 0 0 2.5mm; }
+  h1 { font-size: 17pt; }
+  .who { font-size: 8pt; color: #555; }
+  .bar { display: none; }
+  .cols { column-count: 2; column-gap: 6.5mm; margin-top: 3.2mm; }
+  section { break-inside: auto; border: 0; border-radius: 0; background: none; margin: 0 0 3mm; display: block; }
+  h2 { font-size: 9.6pt; letter-spacing: .6pt; padding: .8mm 1.8mm; margin: 0 0 1.4mm; background: #111 !important;
+    color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2 .when { font-size: 7.8pt; }
+  ul { padding: 0; }
+  li { padding: 0 0 0 4.8mm; margin: 0 0 1.1mm; border-radius: 0; background: none !important; }
+  li + li { margin-top: 0; }
+  li.gap { margin-top: 2.4mm; }
+  li.gap::after { display: none; }
+  li::before { left: 0; top: .8mm; width: 2.8mm; height: 2.8mm; border: .6pt solid #666; border-radius: .4mm; }
+  li.done::before { background: #fff; border-color: #666; }
+  li.done .check { display: none; }
+  li.done .t { text-decoration: none; color: #111; }
+  li.done .d, li.done .uhr { color: #555; }
+  .t { font-size: 9pt; }
+  .d { font-size: 8pt; color: #555; }
+  .uhr { font-size: 8.2pt; color: #555; padding-left: 2mm; }
+  .hint { font-size: 7.6pt; padding: .8mm 0 0 0; }
+  .note { border: .6pt solid #111; border-radius: 0; padding: 2mm 2.2mm; margin: 0; display: block; }
+  .note b.h { font-size: 8.3pt; }
+  .note p { font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="title">
+    <h1>Work To-Dos</h1>
+    <div class="who">Mineralienhotel &middot; Sophia Klement</div>
+  </div>
+  <div class="bar">
+    <button type="button" id="resetTag">Tag zur&uuml;cksetzen</button>
+    <button type="button" id="resetWoche">Woche zur&uuml;cksetzen</button>
+    <button type="button" id="reset">Alles zur&uuml;cksetzen</button>
+    <button type="button" onclick="window.print()">Drucken</button>
+    <span class="progress"><span class="track"><span class="fill" id="fill"></span></span><span id="stat"></span></span>
+  </div>
+</div>
+
+<div class="cols">
+<section>
+  <h2>Jeden Tag</h2>
+  <ul>
+    <li><span class="t">Check-ins koordinieren &amp; Teamabstimmung</span><span class="d">Schlüsselkarten vorbereiten &middot; Gästewünsche prüfen (Blumen, Allergiker-Bettwäsche, Extras) &middot; Protel IO Invia Schedine &middot; Ortstaxe: bei Gruppen Instruktionen ergänzen, sonst in IO sofort alle Tage aufbuchen</span></li>
+    <li><span class="t">Gästeanfragen bearbeiten</span><span class="d">Aktivitäten, Restaurantbuchungen, Beauty, Sonderwünsche, Beschwerden</span></li>
+    <li><span class="uhr">12:00</span><span class="t">Tischkärtchen für Check-ins vorbereiten</span></li>
+    <li><span class="uhr">21:30</span><span class="t">Check-outs koordinieren</span><span class="d">Rechnungen erstellen, kontrollieren, ausdrucken</span></li>
+    <li><span class="uhr">22:00</span><span class="t">PROTEL Tagesabschluss</span><span class="d">Chiusura Cassa &middot; ISTAT-Tagesmeldungen in Protel IO &middot; Protel Air Chiusura di Giornata</span></li>
+
+    <li class="gap"><span class="uhr">11:00</span><span class="t">Menü abschreiben für die Küche</span></li>
+    <li><span class="uhr">14:00</span><span class="t">Menü für den nächsten Tag schreiben</span></li>
+
+    <li class="gap"><span class="uhr">13:00</span><span class="t">Brotbestellung für den Folgetag abstimmen</span><span class="d">gemeinsam mit der Küche</span></li>
+    <li><span class="t">Getränke &amp; Weine auffüllen, Mise en Place</span></li>
+
+    <li class="gap"><span class="uhr">14:45</span><span class="t">SPA vorbereiten</span><span class="d">Handtücher, Aufguss, Ordnung, Saunen einschalten</span></li>
+    <li><span class="uhr">23:00</span><span class="t">SPA kontrollieren &amp; Badetücher in die Wäscherei</span><span class="d">Sauna ausschalten, Wellnessbereich aufräumen</span></li>
+
+    <li class="gap"><span class="t">Personalstunden erfassen &amp; aktualisieren</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Jede Woche</h2>
+  <ul>
+    <li><span class="uhr">Sa 23:00</span><span class="t">Housekeeping Weekly List</span><span class="d">Präsenzliste &middot; Ankunft &amp; Abreise</span></li>
+    <li><span class="uhr">Sonntag</span><span class="t">Wochenstatistik prüfen</span></li>
+    <li><span class="uhr">Sonntag</span><span class="t">Bestellungen notieren &amp; Keller organisieren</span><span class="d">für die neue Woche &middot; Scheiber, Harpf, Drinkstore &middot; auch per WhatsApp möglich</span></li>
+    <li><span class="t">Social Media planen &amp; erstellen</span><span class="d">Posts, Storys, Analyse<br>Posts: Mo&ndash;Fr 18:00&ndash;20:00 &middot; So 17:00&ndash;19:00<br>Storys: Mo&ndash;Fr 10:00 / 14:00 / 19:00 &middot; Wochenende 11:00 / 15:00 / 20:00</span></li>
+    <li><span class="t">Bewertungen beantworten</span><span class="d">Google, Booking, HolidayCheck, TripAdvisor &middot; individuell, gezeichnet als Familie Klement</span></li>
+    <li><span class="t">Wochenprogramm-Karte für die Rezeption erstellen</span><span class="d">aus dem Programm der Tourismusgenossenschaft Natz-Schabs</span></li>
+    <li><span class="t">Offene Rechnungen, Ausgaben &amp; Anzahlungen kontrollieren</span><span class="d">Rahmen: Raiffeisen bis &minus;25.000 € &middot; Volksbank bis &minus;100.000 €</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Jeden Monat</h2>
+  <ul>
+    <li><span class="t">PROTEL Monatsabschluss &ndash; Ortstaxe</span><span class="d">Chiusura Mese in Protel IO, am ersten Tag des Monats &ndash; daraus ergibt sich der Betrag für die PagoPa-Überweisung</span></li>
+    <li><span class="t">Ortstaxe mit PagoPa an die Gemeinde überweisen</span><span class="d">Frist: bis zum 15. des Monats</span></li>
+    <li><span class="t">Gästedatenbank pflegen &amp; aktualisieren</span></li>
+    <li><span class="t">Reiseportale verwalten &amp; Preise anpassen</span><span class="d">Siteminder und die einzelnen Portale</span></li>
+    <li><span class="t">HSK auf Abruf &ndash; Lydia Putzer anmelden</span></li>
+    <li><span class="t">Amenities kontrollieren &amp; nachbestellen</span><span class="d">Kanister, 2 Stück pro Karton: Shampoo-Duschgel mit Zirbelölextrakt &middot; Flüssigseife mit Zirbelölextrakt &middot; Body Care Cream Wood Selection<br>500-ml-Flaschen, 12 Stück pro Karton: Body Care Cream Wood Selection &middot; Shampoo-Duschgel mit Zirbelölextrakt</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Am Monatsende</h2>
+  <ul>
+    <li><span class="t">Lieferantenrechnungen begleichen</span><span class="d">und den Auszug an die Buchhaltung senden</span></li>
+    <li><span class="t">Kontoauszüge der Banken an die Buchhaltung senden</span></li>
+    <li><span class="t">Personalstunden finalisieren und an die Lohnbuchhaltung senden</span><span class="d">Grundlage für die Lohnabrechnung</span></li>
+    <li><span class="t">Buchungstrends &amp; Auslastung analysieren</span><span class="d">Zahlen des abgelaufenen Monats auswerten</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Alle 3 Monate <span class="when">nächster Termin 16.10.26</span></h2>
+  <ul>
+    <li><span class="t">Barkarte pflegen &amp; anpassen</span></li>
+    <li><span class="t">Personalsuche &amp; Bewerbungen koordinieren</span><span class="d">inkl. Hotelfachschulen</span></li>
+    <li><span class="t">Fotos auf den Portalen austauschen</span><span class="d">Booking, Google, HolidayCheck, eigene Website &middot; jeweils zur neuen Saison</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Alle 6 Monate</h2>
+  <ul>
+    <li><span class="t">Teamevents &amp; Teambuilding organisieren</span><span class="d">Dezember: Weihnachtsessen &middot; 2025 im TowerGarden</span></li>
+    <li><span class="t">Printmaterialien aktualisieren</span><span class="d">Broschüren und Flyer &middot; nächster Termin 04.04.27</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pflichtkontrollen &amp; Personal <span class="when">alle 6 Monate</span></h2>
+  <ul>
+    <li><span class="t">HACCP-Dokumentation führen &amp; kontrollieren</span></li>
+    <li><span class="t">Mitarbeiterliste &amp; Daten aktualisieren</span><span class="d">alle Kurse und Unterlagen des gesamten Teams aktuell halten</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>In Vorbereitung</h2>
+  <ul>
+    <li><span class="t">Newsletter / E-Mail-Kampagnen</span><span class="d">geplant 1× im Monat</span></li>
+    <li><span class="t">Blogger &amp; Influencer koordinieren</span></li>
+    <li><span class="t">Fachzeitschriften für mögliche Zusammenarbeit kontaktieren</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="note">
+    <b class="h">Ortstaxe &ndash; die Kette im Blick</b>
+    <p>Täglich beim Check-in in Protel IO aufbuchen <b>&rarr;</b> am ersten Tag des Monats Chiusura Mese <b>&rarr;</b> bis zum 15. mit PagoPa an die Gemeinde überweisen.</p>
+  </div>
+</section>
+</div>
+</div>
+
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('li'));
+  var KEY = 'mineralienhotel-todos-v2';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function key(li) { return (li.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90); }
+
+  function refresh() {
+    var done = items.filter(function (li) { return li.classList.contains('done'); }).length;
+    document.getElementById('stat').textContent = done + ' von ' + items.length + ' erledigt';
+    document.getElementById('fill').style.width = (items.length ? (done / items.length * 100) : 0) + '%';
+  }
+
+  items.forEach(function (li) {
+    var c = document.createElement('span'); c.className = 'check'; li.appendChild(c);
+    if (state[key(li)]) li.classList.add('done');
+    li.addEventListener('click', function () {
+      li.classList.toggle('done');
+      state[key(li)] = li.classList.contains('done');
+      save(); refresh();
+    });
+  });
+
+  function clearSection(index) {
+    var sec = document.querySelectorAll('section')[index];
+    if (!sec) return;
+    Array.prototype.forEach.call(sec.querySelectorAll('li'), function (li) {
+      li.classList.remove('done');
+      state[key(li)] = false;
+    });
+    save(); refresh();
+  }
+
+  document.getElementById('resetTag').addEventListener('click', function () { clearSection(0); });
+  document.getElementById('resetWoche').addEventListener('click', function () { clearSection(1); });
+  document.getElementById('reset').addEventListener('click', function () {
+    items.forEach(function (li) { li.classList.remove('done'); });
+    state = {}; save(); refresh();
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
